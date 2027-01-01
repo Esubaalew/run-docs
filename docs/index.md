@@ -163,13 +163,15 @@ Installs the `run` binary from Homebrew Core. (Published as `run-kit` because th
 ### Debian / Ubuntu
 
 ```bash
-ARCH=${ARCH:-amd64}
-DEB_FILE=$(curl -s https://api.github.com/repos/esubaalew/run/releases/latest \
-  | grep -oE "run_[0-9.]+_${ARCH}\\.deb" | head -n 1)
-curl -LO "https://github.com/esubaalew/run/releases/latest/download/${DEB_FILE}"
-curl -LO "https://github.com/esubaalew/run/releases/latest/download/${DEB_FILE}.sha256"
-sha256sum --check "${DEB_FILE}.sha256"
-sudo apt install "./${DEB_FILE}"
+# Debian / Ubuntu (amd64), using the v0.10.0 release.
+release=https://github.com/Esubaalew/run/releases/download/v0.10.0
+package=run-kit_0.10.0-1_amd64.deb
+
+# Run in a clean directory. Install only after successful checksum verification.
+curl -fLSs "$release/$package" -o "$package" &&
+curl -fLSs "$release/run-deb.sha256" -o run-deb.sha256 &&
+sha256sum --check run-deb.sha256 &&
+sudo apt install "./$package"
 ```
 
 ### Windows (Scoop)
